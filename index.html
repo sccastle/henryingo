@@ -340,6 +340,10 @@ main.inner{background-image:var(--pagebg)}
 .drow .mo{font-size:11.5px;color:var(--green-d);margin-top:3px;line-height:1.5}
 .drow .rs{font-size:11px;color:var(--soft);margin-top:2px;font-style:italic}
 .drow .grow{flex:1;min-width:0}
+.drow .d-listen{flex:none;width:48px;height:48px;border-radius:13px;background:var(--green-l);font-size:18px}
+.drow .d-listen:active,.drow .d-listen[aria-pressed="true"]{background:var(--green);color:#fff}
+.tts-status{color:var(--green-d);font-size:13px;line-height:1.5;margin:6px 0}
+.tts-status:empty{display:none}
 .drow .x{flex:none;color:#B3796F;font-size:17px;width:48px;height:48px;border-radius:13px}
 .drow .x:active{background:#F7EBEA}
 .drow .star{flex:none;font-size:18px;width:48px;height:48px;border-radius:13px;opacity:.32}
@@ -574,7 +578,7 @@ body.practice-fit .spslots{margin-top:8px}
 @media(max-width:600px){#v-dictate .dtrow{flex-wrap:wrap}#v-dictate .dtrow .mark{margin-left:auto}}
 
 
-/* v3.4: meaning and pronunciation share one study card. */
+/* v3.5: meaning and pronunciation share one study card. */
 body.practice-fit #st-card .stmorph{
  max-width:none;margin:18px 0 0;padding:16px 18px 18px;
  border-radius:18px;background:#eef5eb;border:1px solid #d9e7d4;
@@ -602,7 +606,7 @@ body.practice-fit #st-card .stmorph{
 <header id="bar">
   <span class="avawrap"><img class="ava" id="ava" src="data:image/webp;base64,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" alt=""></span>
   <div>
-    <div class="ttl" id="bar-ttl">Henryingo <span style="font-size:10px;color:var(--soft);font-weight:400">v3.4</span></div>
+    <div class="ttl" id="bar-ttl">Henryingo <span style="font-size:10px;color:var(--soft);font-weight:400">v3.5</span></div>
     <div class="crumb" id="bar-crumb"></div>
   </div>
   <button class="back" id="back" style="display:none">返回</button>
@@ -740,6 +744,7 @@ body.practice-fit #st-card .stmorph{
         <input id="rate" type="range" min="45" max="100" step="5">
         <b id="ratev" style="width:36px;text-align:right"></b>
         <button class="mini" id="try">试听</button></div>
+      <div class="tts-status" id="voice-status" role="status"></div>
       <div class="note">用的是手机自带的英语语音。安卓可在系统设置里搜"文字转语音"，
         把英语语音包下载成高质量版本，读音会清楚很多。</div>
     </div>
@@ -1275,33 +1280,53 @@ const ZH=new Proxy({},{get:(_,k)=>(NOUNS[k]&&NOUNS[k].z)||VERBS_W[k]||ADJ_W[k]||
 
 /* ================= 朗读 ================= */
 var Say=(function(){
-  var list=[],voice=null,rate=0.72,pending=null;
+  var list=[],voice=null,rate=0.72,pending=null,active=null;
   function load(){
     if(!("speechSynthesis" in window)) return;
     try{ list=(speechSynthesis.getVoices()||[]).filter(function(x){return /^en/i.test(x.lang);}); }
     catch(e){ list=[]; }
+    voice=voice&&list.find(function(x){return x.name===voice.name&&x.lang===voice.lang;})||null;
     if(!voice){
       voice=list.find(function(x){return /^en-US/i.test(x.lang)&&/natural|enhanced|premium|google/i.test(x.name);})
           ||list.find(function(x){return /^en-US/i.test(x.lang);})||list[0]||null;
     }
   }
-  function speak(t,r){
-    if(!("speechSynthesis" in window)) return;
+  function speak(t,r,events){
+    function report(code){ if(events&&events.error) events.error(code); }
+    if(!("speechSynthesis" in window)){ report("unsupported"); return; }
     try{
       clearTimeout(pending); speechSynthesis.cancel();
       try{ speechSynthesis.resume(); }catch(e){}
+      load();
       var u=new SpeechSynthesisUtterance(t);
       if(voice) u.voice=voice;
       u.lang=voice?voice.lang:"en-US";
       u.rate=r||rate; u.pitch=1.03; u.volume=1;
-      pending=setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 60);
-    }catch(e){}
+      var timer=null,started=false,done=false;
+      function finish(code){
+        if(done)return;done=true;clearTimeout(timer);
+        if(active===u)active=null;
+        if(code&&code!=="canceled"&&code!=="interrupted")report(code);
+        else if(events&&events.end)events.end();
+      }
+      u.onstart=function(){started=true;clearTimeout(timer);};
+      u.onend=function(){finish();};
+      u.onerror=function(e){finish(e.error||"synthesis-failed");};
+      function play(){
+        active=u;
+        if(events)timer=setTimeout(function(){if(!started)finish("no-response");},4500);
+        try{speechSynthesis.speak(u);}catch(e){finish("synthesis-failed");}
+      }
+      if(events)play();
+      else pending=setTimeout(play,60);
+    }catch(e){report("synthesis-failed");}
   }
   speak.stop=function(){ clearTimeout(pending); try{speechSynthesis.cancel();}catch(e){} };
   speak.reload=load;
   speak.voices=function(){ return list; };
   speak.pickVoice=function(n){ var f=list.find(function(x){return x.name===n;}); if(f) voice=f; };
   speak.current=function(){ return voice?voice.name:""; };
+  speak.selected=function(){ load(); return voice; };
   speak.setRate=function(r){ rate=r; };
   speak.rate=function(){ return rate; };
   load();
@@ -2343,6 +2368,27 @@ async function dAnalyze(text){
     "没有给中文的，填一个中国小学一年级孩子最该先知道的那个常用义，只写一个词，不要列多个意思。\n"+text);
 }
 
+function ttsMessage(code){
+ if(code==="not-allowed")return "浏览器阻止了播放，请再点一次喇叭。";
+ if(code==="voice-unavailable"||code==="language-unavailable"||code==="synthesis-unavailable")
+   return "当前英语语音不可用。请到设置里换一个英语声音并点「试听」。";
+ if(code==="unsupported")return "当前浏览器不支持朗读，请用 Chrome 打开。";
+ return "语音没有播放。请到设置 → 朗读 → 试听，检查英语声音。";
+}
+function dListenButton(text,isSentence,status){
+ const b=document.createElement("button");
+ b.type="button";b.className="d-listen";b.textContent="🔊";
+ b.setAttribute("aria-label","试听 "+text);
+ b.addEventListener("click",()=>{
+   b.setAttribute("aria-pressed","true");status.textContent="";
+   const reset=()=>b.removeAttribute("aria-pressed");
+   Say(isSentence?dDictationSpeech(text):text,undefined,{
+     end:reset,error:code=>{reset();status.textContent=ttsMessage(code);}
+   });
+ });
+ return b;
+}
+
 let DPEND=null;
 function dShowReview(res){
   DPEND=res;
@@ -2354,6 +2400,8 @@ function dShowReview(res){
     '<div class="row"><span style="color:var(--soft);flex:none">批次名</span>'+
     '<input id="d-bname" value="'+def.replace(/"/g,"")+'"></div>';
   const list=document.createElement("div");
+  const status=document.createElement("div");
+  status.className="tts-status";status.setAttribute("role","status");
 
   res.words.forEach((w,i)=>{
     const row=document.createElement("div"); row.className="drow";
@@ -2369,7 +2417,7 @@ function dShowReview(res){
       ((w.syll||[]).join("·"))+'</span></div><div class="zhx">'+(w.zh||"")+'</div>'+mo+'</div>';
     const x=document.createElement("button"); x.className="x"; x.textContent="✕";
     x.onclick=()=>{ res.words.splice(i,1); dShowReview(res); };
-    row.appendChild(x); list.appendChild(row);
+    row.appendChild(dListenButton(w.en,false,status));row.appendChild(x); list.appendChild(row);
   });
   res.sentences.forEach((t,i)=>{
     const row=document.createElement("div"); row.className="drow";
@@ -2377,10 +2425,11 @@ function dShowReview(res){
       '</div><div class="zhx">'+(t.zh||"")+'</div></div>';
     const x=document.createElement("button"); x.className="x"; x.textContent="✕";
     x.onclick=()=>{ res.sentences.splice(i,1); dShowReview(res); };
-    row.appendChild(x); list.appendChild(row);
+    row.appendChild(dListenButton(t.en,true,status));row.appendChild(x); list.appendChild(row);
   });
 
   card.appendChild(list);
+  card.appendChild(status);
   const bar=document.createElement("div");
   bar.style.cssText="display:flex;gap:10px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap";
   const cancel=document.createElement("button"); cancel.className="fbtn"; cancel.textContent="取消";
@@ -2545,24 +2594,23 @@ function dPlaySound(steps){
   if(el)el.classList.add('is-speaking');dSoundStatus(step.label||'听完整单词，再跟读');
   let done=false;
   const finish=()=>{if(done||token!==dSoundRun)return;done=true;clearTimeout(dSoundTimer);dSoundTimer=setTimeout(()=>next(i+1),360);};
-  const fail=()=>{if(done||token!==dSoundRun)return;done=true;dStopSound();dSoundStatus('朗读未能播放，请再点一次或检查设备语音。');};
+  const fail=(code)=>{if(done||token!==dSoundRun)return;done=true;dStopSound();dSoundStatus(ttsMessage(code));};
   dSoundTimer=setTimeout(()=>{if(!done&&token===dSoundRun){dStopSound();dSoundStatus('没有收到语音响应，请再点一次。');}},15000);
   if(step.audio){
    const a=new Audio(step.audio);dSoundAudio=a;a.onended=finish;a.onerror=fail;
    a.playbackRate=1;const result=a.play();if(result&&result.catch)result.catch(fail);
   }else{
    const u=new SpeechSynthesisUtterance(step.text);dSoundUtterance=u;
-   const voices=speechSynthesis.getVoices();
-   u.voice=voices.find(v=>v.name===Say.current())||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
+   u.voice=Say.selected();
    u.lang=u.voice?u.voice.lang:'en-US';u.rate=step.part==null?Say.rate():Math.max(.55,Math.min(.75,Say.rate()));u.pitch=1.03;
-   u.onend=finish;u.onerror=fail;
+   u.onend=finish;u.onerror=e=>fail(e.error);
    try{speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){fail();}
   }
  }
  next(0);
 }
 function dSoundMarkup(it){
- const p=dSound(it);if(!p)return '<div class="sound-missing">尚未补充读音拆分；可在管理词库中「重新分析拆词」。</div>';
+ const p=dSound(it);if(!p)return '<div class="sound-missing">尚未补充读音拆分，仍可点喇叭听整词。</div><div class="tts-status" id="sound-status" role="status"></div>';
  const canSplit=p.parts.length>1&&p.parts.every(x=>x.say||x.audio);
  return '<section class="sound-panel" aria-label="读音拆分">'+
  '<div class="sound-heading"><span>读音拆分</span><span class="sound-accent">美式 · '+p.parts.length+' 个音节</span></div>'+
@@ -3044,7 +3092,7 @@ document.querySelectorAll("[data-cat]").forEach(b=>{
 $("ava").onclick=()=>{ if(CUR!=="home") $("confirm").classList.add("on"); };
 $("c-stay").onclick=()=>$("confirm").classList.remove("on");
 $("c-go").onclick=()=>{ $("confirm").classList.remove("on"); /* ================= 版本与强制更新 ================= */
-const APP_VERSION="v3.4";
+const APP_VERSION="v3.5";
 $("verline").textContent=APP_VERSION;
 $("btn-update").onclick=async function(){
  const btn=$("btn-update"),note=$("upnote");btn.disabled=true;note.textContent="正在检查更新…";
@@ -3139,21 +3187,25 @@ $("voice").onchange=e=>{ Say.pickVoice(e.target.value); DB.voice=e.target.value;
   Say("She gives him the ball."); };
 $("rate").oninput=e=>{ const r=e.target.value/100; Say.setRate(r); DB.rate=r; save();
   $("ratev").textContent=r.toFixed(2); };
-$("try").onclick=()=>Say("She gives him the ball.");
+$("try").onclick=()=>{
+  const status=$("voice-status");status.textContent="";
+  Say("She gives him the ball.",undefined,{error:code=>{status.textContent=ttsMessage(code);}});
+};
 $("apikey").oninput=e=>{ DB.apikey=e.target.value.trim(); save(); };
 document.querySelectorAll("#lvseg button").forEach(b=>{
   b.onclick=()=>{ DB.lv=+b.dataset.lv; save(); syncSettings(); };
 });
 if(DB.rate) Say.setRate(DB.rate);
+if(DB.voice) Say.pickVoice(DB.voice);
 
 if("speechSynthesis" in window){
   speechSynthesis.onvoiceschanged=function(){
-    try{ Say.reload(); if(CUR==="settings") syncSettings(); }catch(e){}
+    try{ Say.reload(); if(DB.voice) Say.pickVoice(DB.voice); if(CUR==="settings") syncSettings(); }catch(e){}
   };
 }
 
 /* ================= 版本与强制更新 ================= */
-const APP_VERSION="v3.4";
+const APP_VERSION="v3.5";
 $("verline").textContent=APP_VERSION;
 $("btn-update").onclick=async function(){
  const btn=$("btn-update"),note=$("upnote");btn.disabled=true;note.textContent="正在检查更新…";
