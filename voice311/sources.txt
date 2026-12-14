@@ -1,0 +1,20 @@
+Piper en_US-lessac-medium https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium
+# Model card for lessac (medium)
+
+* Language: en_US (English, United States)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/
+* License: https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html
+
+## Training
+
+Trained from scratch.
+
+ONNX Runtime Web 1.17.3 https://github.com/microsoft/onnxruntime
+phonemizer 1.2.1 https://www.npmjs.com/package/phonemizer
+eSpeak NG https://github.com/espeak-ng/espeak-ng GPL-3.0-or-later
