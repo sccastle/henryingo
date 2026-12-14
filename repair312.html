@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henryingo · 启动修复</title>
+<style>body{font:18px/1.6 system-ui;color:#193f32;background:#f6f8ef;margin:0}main{max-width:530px;margin:8vh auto;padding:24px}section{background:white;border-radius:24px;padding:24px}h1{font-size:28px;margin:10px 0}p{overflow-wrap:anywhere}small{color:#587461}button,a{display:inline-block;padding:12px 22px;border:0;border-radius:14px;background:#24734b;color:white;font:bold 18px system-ui;text-decoration:none}[hidden]{display:none}li{margin:10px 0}ol{padding-left:24px}</style>
+<main><small>Henryingo　/　v3.12</small><section><h1>恢复新版启动</h1><small>只更新应用文件，保留词库和学习记录。</small>
+<ol><li>连接正式站点</li><li>更新离线启动程序</li><li>验证桌面入口</li></ol>
+<p role="status" id="msg">正在检查…</p><button hidden onclick="location.reload()">重试</button> <a hidden href="./index.html">打开 Henryingo</a></section></main>
+<script>
+(async()=>{
+const li=document.querySelectorAll('li'),msg=document.querySelector('#msg'),sw=navigator.serviceWorker;
+let i=0;
+function timed(p,n){return new Promise((ok,no)=>{let timer=setTimeout(()=>no(Error('等待超时')),n);p.then(v=>{clearTimeout(timer);ok(v)},e=>{clearTimeout(timer);no(e)})})}
+try{
+ if(!sw)throw Error('请用 Chrome 普通窗口打开');
+ const root=new URL('./',location.href).href;
+ const r=await timed(fetch('./index.html?check='+Date.now(),{cache:'no-store'}),25000);
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const html=await r.text();
+ if(!html.includes('const APP_VERSION="v3.12"'))throw Error('服务器未返回 v3.12，请换网络后重试');
+ li[i++].append('　✓');
+ msg.textContent='正在准备离线首页，请保持页面打开…';
+ const reg=await timed(sw.register('./sw.js?repair=312',{scope:'./',updateViaCache:'none'}),30000);
+ const w=reg.installing||reg.waiting||reg.active;
+ if(!w)throw Error('启动程序未下载');
+ await timed(new Promise((ok,no)=>{
+ function check(){if(w.state==='activated')ok();else if(w.state==='redundant')no(Error('新版安装未完成，请换网络重试或检查可用空间'))}
+ w.addEventListener('statechange',check);check()
+ }),90000);
+ li[i++].append('　✓');
+ const key='henryingo-v3.12-'+encodeURIComponent(root);
+ const page=await caches.match(root+'index.html',{cacheName:key});
+ if(!page||!(await page.text()).includes('const APP_VERSION="v3.12"')||!await caches.match(root+'assets.js',{cacheName:key}))throw Error('离线文件尚未就绪');
+ if(!sw.controller||sw.controller.scriptURL!==w.scriptURL)throw Error('旧窗口仍在使用，请关闭其他 Henryingo 窗口后重试');
+ li[i].append('　✓');msg.textContent='v3.12 已就绪，请打开并确认左上角版本号。';
+ document.querySelector('a').hidden=false;
+}catch(e){li[i].append('　未完成');msg.textContent='第 '+(i+1)+' 步：'+e.message+'。原学习记录保留。';document.querySelector('button').hidden=false}
+})();
+</script></html>
