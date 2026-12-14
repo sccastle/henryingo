@@ -1,25 +1,46 @@
-/* Henryingo v3.5: phonics study cards. */
-const PREFIX="henryingo-";
-const CACHE="henryingo-v3.5-phonics-"+encodeURIComponent(self.registration.scope);
-const FILES=["./","./index.html","./assets.js","./manifest.json","./icon-192.png","./icon-512.png","./icon-maskable-192.png","./icon-maskable-512.png"];
-self.addEventListener("install",event=>{
- event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting()));
-});
-self.addEventListener("activate",event=>{
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE&&(key==="henryingo-v18"||key.endsWith(encodeURIComponent(self.registration.scope))&&key.startsWith(PREFIX))).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
-});
-self.addEventListener("fetch",event=>{
- const req=event.request,url=new URL(req.url);
- if(req.method!=="GET"||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
- // Fresh pages online; a complete cached copy when offline.
- if(req.mode==="navigate"){
-  event.respondWith(fetch(req).then(res=>{
-   if(res.ok){const copy=res.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(req,copy)));}
-   return res;
-  }).catch(async()=>await caches.match(req)||await caches.match(new URL("./index.html",self.registration.scope))||Response.error()));return;
+const root=self.registration.scope, page=root+'index.html';
+const key='henryingo-v3.12-'+encodeURIComponent(root);
+const voices='henryingo-voice311-'+encodeURIComponent(root);
+async function fresh(url){
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ return r;
+}
+async function html(){
+ const r=await fresh(page);
+ const src=await r.clone().text();
+ if(!src.includes('const APP_VERSION="v3.12"')||!src.trimEnd().endsWith('</html>'))throw Error('release');
+ return r;
+}
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(key);
+ const [p,a]=await Promise.all([html(),fresh(root+'assets.js')]);
+ if((await a.clone().arrayBuffer()).byteLength<4000000)throw Error('assets');
+ await Promise.all([cache.put(page,p),cache.put(root+'assets.js',a)]);
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await self.clients.claim();
+ for(const k of await caches.keys()){
+  if(k!==key&&k!==voices&&k.startsWith('henryingo-')&&k.endsWith(encodeURIComponent(root)))await caches.delete(k);
  }
- event.respondWith(caches.open(CACHE).then(async cache=>{
-  const hit=await cache.match(req);if(hit)return hit;
-  const res=await fetch(req);if(res.ok)await cache.put(req,res.clone());return res;
- }));
+})()));
+self.addEventListener('fetch',e=>{
+ const req=e.request,u=new URL(req.url);
+ if(req.method!=='GET'||!req.url.startsWith(root)||req.headers.has('range'))return;
+ const path=u.pathname.slice(new URL(root).pathname.length);
+ if(req.mode==='navigate'&&(path===''||path==='index.html')){
+  e.respondWith((async()=>{
+   const c=await caches.open(key);
+   return (await c.match(page))||html();
+  })());return;
+ }
+ if(path!=='voice1.bin'&&!path.startsWith('voice311/')&&!/^(assets\.js|manifest\.json|icon-.*\.png)$/.test(path))return;
+ e.respondWith((async()=>{
+  const c=await caches.open((path==='voice1.bin'||path.startsWith('voice311/'))?voices:key);
+  const hit=await c.match(req);if(hit)return hit;
+  const r=await fetch(req);
+  if(r.ok&&!/text\/html/.test(r.headers.get('content-type')||''))await c.put(req,r.clone()).catch(()=>{});
+  return r;
+ })());
 });
