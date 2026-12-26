@@ -578,7 +578,7 @@ body.practice-fit .spslots{margin-top:8px}
 @media(max-width:600px){#v-dictate .dtrow{flex-wrap:wrap}#v-dictate .dtrow .mark{margin-left:auto}}
 
 
-/* v3.12: meaning and pronunciation share one study card. */
+/* v3.13: meaning and pronunciation share one study card. */
 body.practice-fit #st-card .stmorph{
  max-width:none;margin:18px 0 0;padding:16px 18px 18px;
  border-radius:18px;background:#eef5eb;border:1px solid #d9e7d4;
@@ -600,13 +600,31 @@ body.practice-fit #st-card .stmorph{
 @media(max-width:600px){body.practice-fit #st-card .stmorph{padding:12px 10px}.memory-equation{justify-content:flex-start}}
 
 </style>
-</head>
+<style>
+#hwTools{display:flex;justify-content:center;gap:12px}
+#sc-dict #hwTools .dman{margin:12px 0 0;padding:0 15px}
+#hwOpen.hwNew{background:#28744b;color:white;border-color:#28744b}
+#hwBox{background:#f2f9ef;border:1px solid #dbe9d7}
+#hwBox [hidden]{display:none!important}
+#hwBox summary{color:#295c42;cursor:pointer;font-weight:700}
+#hwStatus,#hwBox details{margin-top:12px;line-height:1.6}
+#hwStatus{font-size:17px;color:#335c48}
+#hwKey,#hwDates{background:white;color:#213c30;border:1px solid #bbd2bc;border-radius:13px;font:inherit;padding:12px;width:100%;margin:10px 0}
+#hwBox label{display:flex;align-items:center;gap:9px;margin:6px 0 15px}
+#hwRemember{width:20px;height:20px;accent-color:var(--green)}
+#hwList{font-size:20px;line-height:1.6;overflow-wrap:anywhere;padding-left:32px}
+#hwList small{margin-left:12px;color:#50745d;font-size:14px}
+#hwLocal{font-size:14px}
+#hwFile{max-width:100%}
+#hwBox .dbar{align-items:center}
+@media(max-width:420px){#sc-dict #hwTools .dman{font-size:13px;padding:0 9px;min-width:0}}
+</style></head>
 <body>
 
 <header id="bar">
   <span class="avawrap"><img class="ava" id="ava" src="data:image/webp;base64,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" alt=""></span>
   <div>
-    <div class="ttl" id="bar-ttl">Henryingo <span style="font-size:10px;color:var(--soft);font-weight:400">v3.12</span></div>
+    <div class="ttl" id="bar-ttl">Henryingo <span style="font-size:10px;color:var(--soft);font-weight:400">v3.13</span></div>
     <div class="crumb" id="bar-crumb"></div>
   </div>
   <button class="back" id="back" style="display:none">返回</button>
@@ -696,11 +714,30 @@ body.practice-fit #st-card .stmorph{
       <button class="dmode" data-dm="gap"><b>缺字母</b><span>补上缺掉的字母，脚手架撤一半</span></button>
       <button class="dmode" data-dm="dictate"><b>听写</b><span>报读，写在纸上，再对答案</span></button>
     </div>
-    <button class="dman" id="d-manage">📚　管理词库</button>
+    <div id="hwTools"><button class="dman" id="hwOpen">英语作业箱</button><button class="dman" id="d-manage">📚　管理词库</button></div>
   </section>
 
   <!-- ============ 词库管理 ============ -->
-  <section class="screen" id="sc-dictman">
+  <section class="screen" id="sc-dictman"><div class="set" id="hwBox">
+ <div class="dbar"><h3 style="margin:0;flex:1">英语作业箱</h3>
+ <button class="mini" id="hwSync" hidden>刷新</button>
+ <button class="mini" id="hwOff" hidden>断开连接</button></div>
+ <div role="status" id="hwStatus">正在检查本机连接…</div>
+ <details id="hwAuth">
+  <summary>连接 GitHub 私有作业仓</summary>
+  <p>在这台 Pad 上<a href="https://github.com/settings/personal-access-tokens/new?name=Henryingo-Pad&amp;target_name=sccastle&amp;expires_in=90&amp;contents=read" target="_blank" rel="noopener noreferrer">创建只读令牌</a>。选择 <b>Only select repositories</b>，仅选 <b>henry-homework</b>，确认 Contents 为 Read-only，再点 Generate token。</p>
+  <input type="password" id="hwKey" aria-label="GitHub 只读令牌" autocomplete="off" placeholder="粘贴 github_pat_ 开头的令牌">
+  <label><input type="checkbox" id="hwRemember">在这台 Pad 上记住授权，下次自动查收</label>
+  <button class="btn primary" id="hwConnect">连接并查收</button>
+ </details>
+ <div id="hwBody" hidden>
+  <select id="hwDates" aria-label="选择作业日期" hidden></select>
+  <ol id="hwList"></ol>
+  <button class="btn primary" id="hwGo" disabled>导入并分析</button>
+ </div>
+ <details id="hwLocal"><summary>从本机打开作业文件</summary><input id="hwFile" type="file" accept=".json,application/json"></details>
+</div>
+
     <div class="set">
       <h3>粘贴老师的作业</h3>
       <textarea id="d-paste" rows="6" placeholder="把老师发的原文整段粘进来，会自动挑出要默写的单词和句子"></textarea>
@@ -2513,7 +2550,7 @@ function dShowReview(res){
   const box=$("d-review"); box.innerHTML="";
   const card=document.createElement("div"); card.className="set";
   const same=DICT.batches.slice().reverse().find(x=>dSameDay(x.created,Date.now()));
-  const def=same ? same.name : (res.batch||dDueLabel(dNextMonday()));
+  const def=res.cloud?res.batch:same ? same.name : (res.batch||dDueLabel(dNextMonday()));
   card.innerHTML='<h3>确认一下</h3>'+
     '<div class="row"><span style="color:var(--soft);flex:none">批次名</span>'+
     '<input id="d-bname" value="'+def.replace(/"/g,"")+'"></div>';
@@ -2551,20 +2588,20 @@ function dShowReview(res){
   const bar=document.createElement("div");
   bar.style.cssText="display:flex;gap:10px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap";
   const cancel=document.createElement("button"); cancel.className="fbtn"; cancel.textContent="取消";
-  cancel.onclick=()=>{ DPEND=null; box.innerHTML=""; };
+  cancel.onclick=()=>{ DPEND=null; box.innerHTML=""; homework.finish(); };
   const ok=document.createElement("button"); ok.className="fbtn hot";
   ok.textContent="加入词库（"+res.words.length+" 词 / "+res.sentences.length+" 句）";
-  ok.onclick=dCommit;
+  ok.disabled=!res.words.length&&!res.sentences.length;ok.onclick=dCommit;
   bar.appendChild(cancel); bar.appendChild(ok);
   card.appendChild(bar);
   box.appendChild(card);
 }
 function dCommit(){
   if(!DPEND) return;
-  const name=($("d-bname").value||"新一批").slice(0,12);
+  const name=($("d-bname").value.replace(/[<>]/g,"")||"新一批").slice(0,12);
   const now=Date.now();
-  let b=DICT.batches.slice().reverse().find(x=>dSameDay(x.created,now));
-  if(!b){ b={id:"b"+now, name, created:now, due:dNextMonday(now)}; DICT.batches.push(b); }
+  let b=DPEND.cloud?null:DICT.batches.slice().reverse().find(x=>!x.cloud&&dSameDay(x.created,now));
+  if(!b){ b={id:"b"+now, name, cloud:!!DPEND.cloud, created:now, due:dNextMonday(now)}; DICT.batches.push(b); }
   else if(name && name!==b.name && b.name!==name){ b.name=name; }
   if(!b.due) b.due=dNextMonday(b.created);
   const id=b.id;
@@ -2578,7 +2615,7 @@ function dCommit(){
     if(!t.en) return;
     DICT.sents[dKey(t.en)]={en:t.en.trim(), zh:t.zh||"", batch:id, star:false, wrong:0, right:0};
   });
-  save(); DPEND=null;
+  save(); DPEND=null;homework.finish();
   $("d-review").innerHTML=""; $("d-paste").value=""; $("d-pnote").textContent="已加入词库。";
   DSCOPE="new"; dRenderLib();
 }
@@ -3048,6 +3085,7 @@ document.querySelectorAll("#d-sort button").forEach(b=>{
 });
 $("d-search").oninput=e=>{ DQ=e.target.value; dRenderLib(); };
 $("d-parse").onclick=async()=>{
+  if(DPEND?.cloud)return $("d-pnote").textContent="请先确认或取消云端作业。";
   const t=$("d-paste").value.trim();
   if(!t){ $("d-pnote").textContent="先把老师的原文粘进来。"; return; }
   $("d-pnote").textContent="识别中…";
@@ -3059,6 +3097,7 @@ $("d-parse").onclick=async()=>{
   dShowReview(r);
 };
 $("d-manual").onclick=async()=>{
+  if(DPEND?.cloud)return $("d-pnote").textContent="请先确认或取消云端作业。";
   const raw=prompt("一行一个。只写英文也行，中文会自动补。\n例：\ndaylight\nshotgun 猎枪\nHe is my classmate. 他是我的同学。");
   if(!raw) return;
   const words=[], sents=[];
@@ -3176,8 +3215,8 @@ function nav(to,push){
   if(to==="wordcat"){ show("sc-wordcat"); return; }
   if(to==="settings"){ show("sc-settings"); syncSettings(); return; }
   if(to==="flash"){ show("sc-flash"); renderFlashGroups(); return; }
-  if(to==="dict"){ show("sc-dict"); dRenderHome(); return; }
-  if(to==="dictman"){ show("sc-dictman"); dRenderLib(); return; }
+  if(to==="dict"){ show("sc-dict"); dRenderHome(); homework.check(); return; }
+  if(to==="dictman"){ show("sc-dictman"); dRenderLib(); homework.check(); return; }
   if(to==="d-study"){ show("sc-play"); view("study"); return; }
   if(to==="d-spell"){ show("sc-play"); view("spell"); return; }
   if(to==="d-gap"){ show("sc-play"); view("gap"); return; }
@@ -3204,7 +3243,7 @@ document.querySelectorAll("[data-cat]").forEach(b=>{
 $("ava").onclick=()=>{ if(CUR!=="home") $("confirm").classList.add("on"); };
 $("c-stay").onclick=()=>$("confirm").classList.remove("on");
 $("c-go").onclick=()=>{ $("confirm").classList.remove("on"); /* ================= 版本与强制更新 ================= */
-const APP_VERSION="v3.12";
+const APP_VERSION="v3.13";
 $("verline").textContent=APP_VERSION;
 $("btn-update").onclick=async function(){
  const btn=$("btn-update"),note=$("upnote");btn.disabled=true;note.textContent="正在检查更新…";
@@ -3330,7 +3369,7 @@ if("speechSynthesis" in window){
 }
 
 /* ================= 版本与强制更新 ================= */
-const APP_VERSION="v3.12";
+const APP_VERSION="v3.13";
 $("verline").textContent=APP_VERSION;
 $("btn-update").onclick=async function(){
  const btn=$("btn-update"),note=$("upnote");btn.disabled=true;note.textContent="正在检查更新…";
@@ -3385,7 +3424,167 @@ function syncPracticeViewport(){document.documentElement.style.setProperty('--ap
 window.addEventListener('resize',syncPracticeViewport);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',syncPracticeViewport);
 syncPracticeViewport();
-nav("home",false);
+// Read-only inbox. Credentials are never included in the dictionary or exports.
+const homework=(()=>{
+ const status=$('hwStatus'),open=$('hwOpen'),go=$('hwGo'),auth=$('hwAuth'),dates=$('hwDates');
+ const known=en=>[DICT.words,DICT.sents].some(d=>Object.hasOwn(d,dKey(en)));
+ const note=s=>{status.textContent=s};
+ let token='',current=null,busy=false,lastSync=0,reviewing=false,epoch=0;
+ const db=()=>new Promise((resolve,reject)=>{
+  const r=indexedDB.open('henryingo-private',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('connection');
+  r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+ });
+ async function vault(action,value){
+  const handle=await db();
+  try{return await new Promise((resolve,reject)=>{
+   const tx=handle.transaction('connection',action==='get'?'readonly':'readwrite');
+   const s=tx.objectStore('connection');
+   const r=action==='put'?s.put(value,'english'):s[action]('english');
+   tx.oncomplete=()=>resolve(r.result);tx.onabort=()=>reject(tx.error);
+  })}finally{handle.close()}
+ }
+ async function remember(t){
+  const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const value=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(t));
+  await vault('put',{key,iv,value});
+ }
+ function display(){
+  $('hwSync').hidden=!token;
+  $('hwOff').hidden=!token;
+  $('hwBody').hidden=!current;
+  $('hwAuth').hidden=!!token;
+  for(const el of [dates,$('hwFile'),$('hwConnect'),$('hwSync'),$('hwOff')])el.disabled=busy||reviewing;
+  const n=current?current.items.filter(x=>!known(x)).length:0;
+  go.disabled=busy||reviewing||!n;
+  go.textContent=n?'导入并分析 · '+n+' 项':'已在词库';
+  open.textContent=n?'作业箱 · '+n+' 项待导入':'英语作业箱';
+  open.classList.toggle('hwNew',!!n);
+  const home=document.querySelector('[data-go="dict"] b + span');
+  if(home)home.textContent=n?'默写 · '+n+' 项待导入':'默写';
+  if(!current){$('hwList').replaceChildren();return}
+  $('hwList').replaceChildren(...current.items.map(x=>{
+   const li=document.createElement('li');li.textContent=x;
+   if(known(x)){const small=document.createElement('small');small.textContent='已在词库';li.append(small)}
+   return li;
+  }));
+ }
+ function preview(data,expected){
+  if(!data||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||expected&&expected!==data.date||
+   !Array.isArray(data.items)||!data.items.length||data.items.length>100||
+   !data.items.every(x=>typeof x==='string'&&x.length<250&&/^[a-zA-Z0-9 .,!?'"’():-]+$/.test(x)&&/[A-Za-z]/.test(x)))
+   throw Error('作业格式异常，请核对日期和英文内容。');
+  const items=[...new Map(data.items.map(x=>[dKey(x),x.trim()])).values()];
+  current={date:data.date,items};
+  const n=items.filter(x=>!known(x)).length;
+  note(data.date+' · 共 '+items.length+' 项，'+(n?n+' 项待导入':'已在词库'));
+  display();
+ }
+ async function run(task){
+  if(busy||reviewing)return;
+  busy=true;display();
+  try{await task()}catch(e){
+   note(e.name==='TimeoutError'||e instanceof TypeError?'未能连接作业仓，请联网后重试。':e.message);
+  }finally{busy=false;display()}
+ }
+ async function get(t,path,raw=false){
+  const r=await fetch('https://api.github.com/repos/sccastle/henry-homework/contents/english'+path+'?ref=main',{
+   headers:{Authorization:'Bearer '+t,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},
+   cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error(r.status===401?'令牌无效或已过期，请断开后重新连接。':
+    [403,404].includes(r.status)?'无法读取作业，请核对 henry-homework 的 Contents 只读权限。':'读取失败：'+r.status);
+  return r.json();
+ }
+ function sync(connect=false,date=''){
+  return run(async()=>{
+   const t=connect?$('hwKey').value.trim():token;
+   if(!/^github_pat_[a-zA-Z0-9_]+$/.test(t))throw Error('请填写 GitHub 细粒度只读令牌。');
+   note('正在查收英语作业…');
+   const names=date?null:(await get(t,'')).filter(x=>x.type==='file'&&/^\d{4}-\d{2}-\d{2}\.json$/.test(x.name)).map(x=>x.name.slice(0,10)).sort().reverse();
+   const pick=date||names[0];
+   if(!pick)throw Error('作业仓还没有英语作业。');
+   const content=await get(t,'/'+pick+'.json',true);
+   preview(content,pick);
+   if(names)dates.replaceChildren(...names.map(d=>new Option(d+' · 英语听写',d)));
+   dates.value=pick;dates.hidden=dates.length<2;
+   lastSync=Date.now();
+   if(connect){
+    token=t;$('hwKey').value='';auth.open=false;
+    if($('hwRemember').checked){
+     try{await remember(t);note(status.textContent+' · 已记住授权')}
+     catch{note(status.textContent+' · 无法保存授权，本次有效')}
+    }else note(status.textContent+' · 仅本次连接');
+   }
+  })
+ }
+ function check(){
+  if(token&&!busy&&!reviewing&&Date.now()-lastSync>30000&&!$('d-paste').value.trim()&&!DPEND)sync();
+ }
+ $('hwConnect').onclick=()=>sync(true);
+ $('hwSync').onclick=()=>sync();
+ dates.onchange=()=>{const d=dates.value;current=null;sync(false,d)};
+ $('hwOff').onclick=()=>run(async()=>{
+  epoch++;token='';current=null;lastSync=0;dates.replaceChildren();$('hwRemember').checked=false;
+  try{await vault('delete');note('已断开并移除此设备上的授权。')}catch{note('本次已断开，未能确认删除本机授权。')}
+ });
+ $('hwFile').onchange=e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(file)run(async()=>{
+   if(file.size>65536)throw Error('文件过大');
+   preview(JSON.parse(await file.text()));dates.hidden=true;$('hwLocal').open=false;
+  });
+ };
+ open.onclick=()=>{nav('dictman');if(!token&&!current)auth.open=true};
+ go.onclick=()=>run(async()=>{
+  if(!current)return;
+  if(DPEND||$('d-paste').value.trim())throw Error('请先处理下方手动输入的作业。');
+  const items=current.items.filter(x=>!known(x));
+  if(!items.length)return preview(current);
+  note('正在分析，请稍候…');
+  const manual=[$('d-parse'),$('d-manual'),$('d-paste')];
+  manual.forEach(x=>x.disabled=true);
+  let r;
+  try{r=await dExtract(current.date+' 英语听写，每行一项，短语和句子放在 sentences，保留原文及标点，补充中文：\n'+items.join('\n'))}
+  finally{manual.forEach(x=>x.disabled=false)}
+  if(r.err)throw Error(r.err);
+  if(!Array.isArray(r.words)||!Array.isArray(r.sentences)||/[<>]/.test(JSON.stringify(r)))throw Error('识别结果格式异常，请重试。');
+  const rows=[...r.words,...r.sentences],map=new Map(rows.filter(x=>x&&typeof x.en==='string').map(x=>[dKey(x.en),x]));
+  if(items.some(x=>!map.has(dKey(x))))throw Error('识别结果与原文不一致，请重试。');
+  const ordered=items.map(en=>({...map.get(dKey(en)),en}));
+  dShowReview({batch:current.date.slice(5)+' 听写',words:ordered.filter(x=>!/(\s)/.test(x.en)),sentences:ordered.filter(x=>/\s/.test(x.en)),cloud:true});
+  reviewing=true;note('请核对 '+items.length+' 项，再加入词库。');
+  if(CUR==='dictman')$('d-review').scrollIntoView({block:'start'});
+ });
+ function finish(){
+  reviewing=false;
+  if(current)preview(current);else display();
+ }
+ function enter(){
+  nav('dict');nav('dictman');
+  if(!token&&!current)auth.open=true;
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&['home','dict','dictman'].includes(CUR))check()});
+ window.addEventListener('online',check);
+ async function start(){
+  const initial=epoch;
+  const link=location.hash.startsWith('#hw='),direct=link||location.hash==='#inbox';
+  const payload=location.hash.slice(4);
+  if(direct){history.replaceState(null,'',location.pathname);enter()}
+  display();note('连接后，打开应用就能查收最新听写。');
+  if(link){await run(()=>preview(JSON.parse(decodeURIComponent(payload))));auth.open=false}
+  try{
+   const data=await vault('get');
+   if(!data)return;
+   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.iv},data.key,data.value);
+   if(initial!==epoch||busy||token)return;
+   token=new TextDecoder().decode(plain);display();if(!link&&!current)check();
+  }catch{if(!current)note('请重新连接作业仓。')}
+ }
+ return {check,finish,start};
+})();
+
+nav("home",false);homework.start();
 
 </script>
 <div id="neural-status" hidden role="status" style="position:fixed;bottom:3%;left:50%;transform:translateX(-50%);background:#204833;color:white;z-index:9999;pointer-events:none;padding:10px 18px;border-radius:14px;font-size:16px"></div><div id="voice-notice" hidden role="status" style="position:fixed;bottom:13%;left:50%;transform:translateX(-50%);padding:14px 22px;background:#254939;color:white;border-radius:15px;z-index:9999;pointer-events:none"></div></body>

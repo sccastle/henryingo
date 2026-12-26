@@ -1,5 +1,5 @@
 const root=self.registration.scope, page=root+'index.html';
-const key='henryingo-v3.12-'+encodeURIComponent(root);
+const key='henryingo-v3.13-'+encodeURIComponent(root);
 const voices='henryingo-voice311-'+encodeURIComponent(root);
 async function fresh(url){
  const controller=new AbortController();
@@ -10,14 +10,14 @@ async function fresh(url){
  return r;
 }
 async function html(){
- const r=await fresh(page+'?build=312r');
+ const r=await fresh(page+'?build=313');
  const src=await r.clone().text();
- if(!src.includes('const APP_VERSION="v3.12"')||!src.trimEnd().endsWith('</html>'))throw Error('release');
+ if(!src.includes('const APP_VERSION="v3.13"')||!src.trimEnd().endsWith('</html>'))throw Error('release');
  return r;
 }
 async function assets(){
  const url=root+'assets.js';
- const existing=await caches.match(url,{cacheName:key});
+ const existing=await caches.match(url,{cacheName:key})||await caches.match(url,{cacheName:'henryingo-v3.12-'+encodeURIComponent(root)});
  if(existing&&existing.ok&&(await existing.clone().arrayBuffer()).byteLength===4224427)return existing;
  return fresh(url);
 }
