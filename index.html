@@ -611,7 +611,13 @@ body.practice-fit #st-card .stmorph{
 #hwStatus{font-size:17px;color:#335c48}
 #hwKey,#hwDates{background:white;color:#213c30;border:1px solid #bbd2bc;border-radius:13px;font:inherit;padding:12px;width:100%;margin:10px 0}
 #hwBox label{display:flex;align-items:center;gap:9px;margin:6px 0 15px}
-#hwRemember{width:20px;height:20px;accent-color:var(--green)}
+#hwKeyRow,#hwActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#hwKeyRow #hwKey{min-width:0;flex:1}
+#hwKey[aria-invalid=true]{border-color:#b33924;background:#fff9f6}
+#hwActions #hwFeedback{flex:1 1 205px;line-height:1.45;font-size:16px;font-weight:600;color:#275a3c}
+#hwActions #hwFeedback[data-error=true]{color:#a02d19}
+#hwConnect:disabled{opacity:.7}
+#hwRemember{flex:none;width:20px;height:20px;accent-color:var(--green)}
 #hwList{font-size:20px;line-height:1.6;overflow-wrap:anywhere;padding-left:32px}
 #hwList small{margin-left:12px;color:#50745d;font-size:14px}
 #hwLocal{font-size:14px}
@@ -624,7 +630,7 @@ body.practice-fit #st-card .stmorph{
 <header id="bar">
   <span class="avawrap"><img class="ava" id="ava" src="data:image/webp;base64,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" alt=""></span>
   <div>
-    <div class="ttl" id="bar-ttl">Henryingo <span style="font-size:10px;color:var(--soft);font-weight:400">v3.13</span></div>
+    <div class="ttl" id="bar-ttl">Henryingo <span style="font-size:10px;color:var(--soft);font-weight:400">v3.14</span></div>
     <div class="crumb" id="bar-crumb"></div>
   </div>
   <button class="back" id="back" style="display:none">返回</button>
@@ -726,9 +732,15 @@ body.practice-fit #st-card .stmorph{
  <details id="hwAuth">
   <summary>连接 GitHub 私有作业仓</summary>
   <p>在这台 Pad 上<a href="https://github.com/settings/personal-access-tokens/new?name=Henryingo-Pad&amp;target_name=sccastle&amp;expires_in=90&amp;contents=read" target="_blank" rel="noopener noreferrer">创建只读令牌</a>。选择 <b>Only select repositories</b>，仅选 <b>henry-homework</b>，确认 Contents 为 Read-only，再点 Generate token。</p>
-  <input type="password" id="hwKey" aria-label="GitHub 只读令牌" autocomplete="off" placeholder="粘贴 github_pat_ 开头的令牌">
+  <div id="hwKeyRow">
+   <input type="password" id="hwKey" aria-label="GitHub 只读令牌" aria-describedby="hwFeedback" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴 github_pat_ 开头的令牌">
+   <button type="button" class="mini" id="hwClear">清空</button>
+  </div>
   <label><input type="checkbox" id="hwRemember">在这台 Pad 上记住授权，下次自动查收</label>
-  <button class="btn primary" id="hwConnect">连接并查收</button>
+  <div id="hwActions">
+   <button type="button" class="btn primary" id="hwConnect">连接并查收</button>
+   <span id="hwFeedback" role="status" aria-atomic="true"></span>
+  </div>
  </details>
  <div id="hwBody" hidden>
   <select id="hwDates" aria-label="选择作业日期" hidden></select>
@@ -3243,7 +3255,7 @@ document.querySelectorAll("[data-cat]").forEach(b=>{
 $("ava").onclick=()=>{ if(CUR!=="home") $("confirm").classList.add("on"); };
 $("c-stay").onclick=()=>$("confirm").classList.remove("on");
 $("c-go").onclick=()=>{ $("confirm").classList.remove("on"); /* ================= 版本与强制更新 ================= */
-const APP_VERSION="v3.13";
+const APP_VERSION="v3.14";
 $("verline").textContent=APP_VERSION;
 $("btn-update").onclick=async function(){
  const btn=$("btn-update"),note=$("upnote");btn.disabled=true;note.textContent="正在检查更新…";
@@ -3369,7 +3381,7 @@ if("speechSynthesis" in window){
 }
 
 /* ================= 版本与强制更新 ================= */
-const APP_VERSION="v3.13";
+const APP_VERSION="v3.14";
 $("verline").textContent=APP_VERSION;
 $("btn-update").onclick=async function(){
  const btn=$("btn-update"),note=$("upnote");btn.disabled=true;note.textContent="正在检查更新…";
@@ -3427,6 +3439,26 @@ syncPracticeViewport();
 // Read-only inbox. Credentials are never included in the dictionary or exports.
 const homework=(()=>{
  const status=$('hwStatus'),open=$('hwOpen'),go=$('hwGo'),auth=$('hwAuth'),dates=$('hwDates');
+ const field=$('hwKey'),feedback=$('hwFeedback'),connectBtn=$('hwConnect');
+ function keyError(t){
+  if(!t)return '请先粘贴 GitHub 生成的只读令牌。';
+  if(!t.startsWith('github_pat_'))return '开头不对。请清空后，用 GitHub 生成页的复制按钮粘贴完整的 github_pat_ 令牌。';
+  if(!/^github_pat_[a-zA-Z0-9_]+$/.test(t))return '令牌不完整或夹有其他字符，请从 GitHub 重新复制整串。';
+  return '';
+ }
+ function hint(message,error=false,invalid=false){
+  feedback.textContent=message;
+  feedback.dataset.error=String(error);
+  field.setAttribute('aria-invalid',String(invalid));
+ }
+ field.oninput=()=>{
+  const t=field.value.trim(),err=keyError(t);
+  if(!t)hint('');
+  else if(err)hint(err,true,true);
+  else hint('已识别令牌格式，请点「连接并查收」验证。');
+ };
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();connectBtn.click()}};
+ $('hwClear').onclick=()=>{field.value='';hint('请重新粘贴完整令牌。');field.focus()};
  const known=en=>[DICT.words,DICT.sents].some(d=>Object.hasOwn(d,dKey(en)));
  const note=s=>{status.textContent=s};
  let token='',current=null,busy=false,lastSync=0,reviewing=false,epoch=0;
@@ -3455,7 +3487,7 @@ const homework=(()=>{
   $('hwOff').hidden=!token;
   $('hwBody').hidden=!current;
   $('hwAuth').hidden=!!token;
-  for(const el of [dates,$('hwFile'),$('hwConnect'),$('hwSync'),$('hwOff')])el.disabled=busy||reviewing;
+  for(const el of [field,$('hwClear'),dates,$('hwFile'),connectBtn,$('hwSync'),$('hwOff')])el.disabled=busy||reviewing;
   const n=current?current.items.filter(x=>!known(x)).length:0;
   go.disabled=busy||reviewing||!n;
   go.textContent=n?'导入并分析 · '+n+' 项':'已在词库';
@@ -3481,25 +3513,32 @@ const homework=(()=>{
   note(data.date+' · 共 '+items.length+' 项，'+(n?n+' 项待导入':'已在词库'));
   display();
  }
- async function run(task){
+ async function run(task,connecting=false){
   if(busy||reviewing)return;
   busy=true;display();
+  if(connecting){connectBtn.textContent='查收中…';hint('正在连接 GitHub…')}
   try{await task()}catch(e){
-   note(e.name==='TimeoutError'||e instanceof TypeError?'未能连接作业仓，请联网后重试。':e.message);
-  }finally{busy=false;display()}
+   const message=e.name==='TimeoutError'||e instanceof TypeError?'未能连接 GitHub，请稍后重试。':e.message;
+   if(connecting){hint(message,true);note('连接未成功，请查看按钮旁的提示。')}
+   else note(message);
+  }finally{busy=false;connectBtn.textContent='连接并查收';display()}
  }
  async function get(t,path,raw=false){
   const r=await fetch('https://api.github.com/repos/sccastle/henry-homework/contents/english'+path+'?ref=main',{
    headers:{Authorization:'Bearer '+t,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},
    cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(20000)});
-  if(!r.ok)throw Error(r.status===401?'令牌无效或已过期，请断开后重新连接。':
+  if(!r.ok)throw Error(r.status===401?token?'令牌无效或已过期，请断开后重新连接。':'GitHub 未接受令牌（401）。请检查是否复制完整或已过期。':
     [403,404].includes(r.status)?'无法读取作业，请核对 henry-homework 的 Contents 只读权限。':'读取失败：'+r.status);
   return r.json();
  }
  function sync(connect=false,date=''){
+  const t=connect?field.value.trim():token;
+  const err=keyError(t);
+  if(err){
+   if(connect)hint(err,true,true);else note(err);
+   return;
+  }
   return run(async()=>{
-   const t=connect?$('hwKey').value.trim():token;
-   if(!/^github_pat_[a-zA-Z0-9_]+$/.test(t))throw Error('请填写 GitHub 细粒度只读令牌。');
    note('正在查收英语作业…');
    const names=date?null:(await get(t,'')).filter(x=>x.type==='file'&&/^\d{4}-\d{2}-\d{2}\.json$/.test(x.name)).map(x=>x.name.slice(0,10)).sort().reverse();
    const pick=date||names[0];
@@ -3510,13 +3549,13 @@ const homework=(()=>{
    dates.value=pick;dates.hidden=dates.length<2;
    lastSync=Date.now();
    if(connect){
-    token=t;$('hwKey').value='';auth.open=false;
+    token=t;field.value='';hint('');auth.open=false;display();
     if($('hwRemember').checked){
      try{await remember(t);note(status.textContent+' · 已记住授权')}
      catch{note(status.textContent+' · 无法保存授权，本次有效')}
     }else note(status.textContent+' · 仅本次连接');
    }
-  })
+  },connect)
  }
  function check(){
   if(token&&!busy&&!reviewing&&Date.now()-lastSync>30000&&!$('d-paste').value.trim()&&!DPEND)sync();
